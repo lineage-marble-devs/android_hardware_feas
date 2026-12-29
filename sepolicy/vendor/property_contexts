@@ -1,0 +1,2 @@
+persist.vendor.feas. u:object_r:vendor_power_prop:s0
+vendor.powerhal.feas.seq u:object_r:vendor_feas_prop:s0 exact uint

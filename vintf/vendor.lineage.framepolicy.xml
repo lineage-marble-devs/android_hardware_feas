@@ -1,0 +1,7 @@
+<manifest version="1.0" type="device">
+    <hal format="aidl">
+        <name>vendor.lineage.framepolicy</name>
+        <version>1</version>
+        <fqname>IFramePolicy/default</fqname>
+    </hal>
+</manifest>

@@ -1,0 +1,1 @@
+genfscon sysfs /kernel/feas u:object_r:vendor_sysfs_feas:s0

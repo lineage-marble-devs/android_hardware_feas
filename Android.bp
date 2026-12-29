@@ -1,0 +1,54 @@
+//
+// Copyright (C) 2026 zclkkk
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+soong_namespace {
+    imports: [
+        "hardware/google/pixel/power-libperfmgr",
+        "hardware/lineage/interfaces/power-libperfmgr",
+    ],
+}
+
+// Runs inside the Power HAL, see PowerPolicy.h there.
+cc_library_shared {
+    name: "libfeas-powerpolicy",
+    defaults: ["android.hardware.power-ndk_shared"],
+    vendor: true,
+    compile_multilib: "first",
+    cpp_std: "gnu++20",
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+    srcs: ["power/FeasController.cpp"],
+    header_libs: ["libperfmgr-policy-headers"],
+    shared_libs: [
+        "libbase",
+        "libbinder_ndk",
+        "libcutils",
+        "libjsoncpp",
+        "liblog",
+        "libperfmgr",
+        "libutils",
+        "vendor.lineage.framepolicy-V1-ndk",
+    ],
+    // For the headers of libperfmgr
+    static_libs: [
+        "libaconfig_storage_read_api_cc",
+        "powerhal_flags-aconfig-cc",
+    ],
+    init_rc: ["init/feas.rc"],
+    vintf_fragments: ["vintf/vendor.lineage.framepolicy.xml"],
+}
+
+// Runs inside system_server.
+java_library {
+    name: "feas-services",
+    srcs: ["server/src/**/*.java"],
+    installable: true,
+    system_ext_specific: true,
+    libs: ["services.core"],
+    static_libs: ["vendor.lineage.framepolicy-V1-java"],
+}

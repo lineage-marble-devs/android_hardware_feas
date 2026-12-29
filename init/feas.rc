@@ -1,0 +1,9 @@
+#
+# Copyright (C) 2026 zclkkk
+#
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# Revoke the producer before system_server republishes the foreground session.
+on property:init.svc.zygote=restarting
+    setprop vendor.powerhal.feas.seq 0
